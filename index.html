@@ -11,86 +11,64 @@
   <meta property="og:image" content="https://thayron-carlessi.thayron67268.chatgpt.site/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <style>
-    :root{--paper:#f3f0e8;--ink:#171715;--muted:#68655f;--line:#c9c4b9;--surface:#faf8f2;--accent:#e5482f;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
-    *{box-sizing:border-box}
-    html{background:var(--paper)}
-    body{min-width:320px;margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);letter-spacing:0;-webkit-font-smoothing:antialiased}
-    a{color:inherit;text-decoration:none}
-    .page{display:grid;grid-template-rows:76px minmax(420px,1fr) auto 68px;min-height:100svh;width:100%;max-width:1680px;margin:0 auto;padding:0 clamp(24px,4.5vw,72px)}
-    .topbar{display:grid;grid-template-columns:1fr auto;align-items:center;border-bottom:1px solid var(--ink);font-size:11px;font-weight:700;line-height:1;text-transform:uppercase}
-    .monogram{display:inline-flex;align-items:center;gap:13px}
-    .mark{width:10px;height:10px;background:var(--accent)}
-    .edition{color:var(--muted);font-weight:500}
-    .hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.65fr);gap:clamp(52px,7vw,112px);align-items:end;padding:clamp(46px,7vh,92px) 0 clamp(44px,6vh,72px)}
-    .identity{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:64px}
-    .eyebrow{display:flex;align-items:center;gap:16px;margin:0;color:var(--muted);font-size:11px;font-weight:700;line-height:1;text-transform:uppercase}
-    .eyebrow:before{width:56px;height:2px;background:var(--accent);content:""}
-    h1{max-width:980px;margin:0;font-family:var(--serif);font-size:clamp(78px,9.7vw,156px);font-weight:400;line-height:.84;letter-spacing:0}
-    .intro{display:flex;min-width:0;flex-direction:column;justify-content:flex-end;padding-bottom:3px}
-    .intro-text{max-width:420px;margin:0 0 44px;font-family:var(--serif);font-size:clamp(30px,2.45vw,40px);font-weight:400;line-height:1.08}
-    .contact-label{margin:0 0 10px;color:var(--muted);font-size:10px;font-weight:700;text-transform:uppercase}
-    .contact-link{width:fit-content;max-width:100%;padding-bottom:5px;overflow-wrap:anywhere;border-bottom:1px solid var(--ink);font-size:14px;font-weight:500;transition:border-color 180ms ease,color 180ms ease}
-    .contact-link:hover,.contact-link:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
-    .projects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:28px 0 34px;border-top:1px solid var(--ink)}
-    .project{position:relative;display:grid;grid-template-rows:auto minmax(92px,1fr) auto;min-width:0;min-height:238px;padding:20px 22px 18px;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:var(--surface);transition:background-color 180ms ease,border-color 180ms ease,transform 180ms ease}
-    .project:after{position:absolute;top:0;right:0;width:0;height:4px;background:var(--accent);content:"";transition:width 220ms ease}
-    .project:hover,.project:focus-visible{border-color:var(--ink);background:#fff;outline:none;transform:translateY(-4px)}
-    .project:hover:after,.project:focus-visible:after{width:100%}
-    .project.featured{border-color:var(--accent)}
-    .project.featured:after{right:auto;left:0;width:100%}
-    .project-meta{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:10px;font-weight:700;text-transform:uppercase}
-    .featured .number{color:var(--accent)}
-    .project-name{align-self:center;margin:0;font-family:var(--serif);font-size:clamp(34px,3vw,48px);font-weight:400;line-height:1}
-    .project-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;font-weight:500}
-    .url{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .arrow{flex:0 0 auto;color:var(--accent);font-size:20px;line-height:1}
-    .footer{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
-    .footer a{width:fit-content;color:var(--ink);font-weight:700}
-    .footer a:hover,.footer a:focus-visible{color:var(--accent);outline:none}
-    .footer-center{font-family:var(--serif);font-size:14px;font-style:italic}
-    .footer-right{justify-self:end;text-transform:uppercase}
-    @media(max-width:1180px){.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:980px){.page{grid-template-rows:68px auto auto 68px}.hero{grid-template-columns:1fr;gap:52px;padding:56px 0}.identity{gap:52px}h1{font-size:clamp(76px,15vw,124px)}.intro-text{margin-bottom:34px}.projects{gap:12px}.project{grid-template-rows:auto minmax(70px,1fr) auto;min-height:202px}.project-name{font-size:42px}.footer-center{display:none}.footer{grid-template-columns:1fr auto}}
-    @media(max-width:560px){.page{grid-template-rows:62px auto auto auto;padding:0 18px}.topbar{font-size:10px}.hero{gap:42px;padding:44px 0 50px}.identity{gap:42px}.eyebrow{gap:10px;font-size:9px}.eyebrow:before{width:30px}h1{font-size:clamp(62px,20.5vw,92px)}.intro-text{font-size:31px}.contact-link{font-size:13px}.projects{grid-template-columns:1fr;padding:22px 0 26px}.project{min-height:188px;padding:18px}.project-name{font-size:37px}.footer{grid-template-columns:1fr;gap:10px;padding:22px 0 26px}.footer-right{justify-self:start}}
-    @media(prefers-reduced-motion:reduce){.project,.project:after,.contact-link{transition:none}}
+    :root{--paper:#101d24;--ink:#f3f1e9;--muted:#a7b3b8;--line:#34434a;--surface:#17262e;--accent:#cfb47b;--serif:"Iowan Old Style",Palatino,Georgia,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+    *{box-sizing:border-box}html{background:var(--paper);scroll-behavior:smooth}body{min-width:320px;margin:0;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;background:radial-gradient(ellipse at 85% 10%,#263b44 0,transparent 52%),var(--paper)}a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--accent);outline-offset:7px}
+    .page{width:min(1440px,100%);min-height:100svh;margin:auto;padding:0 clamp(24px,6vw,88px)}
+    .topbar{height:96px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.16em;text-transform:uppercase}.monogram{display:flex;align-items:center;gap:16px}.mark{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--accent);color:var(--accent);font-family:var(--serif);font-size:16px;letter-spacing:-1px}.edition{color:var(--muted)}
+    .hero{position:relative;display:grid;grid-template-columns:1.4fr 1fr;gap:64px;align-items:end;padding:105px 0 92px}.identity{display:flex;flex-direction:column;gap:44px}.eyebrow{margin:0;color:var(--accent);font-size:10px;line-height:1.7;letter-spacing:.23em;text-transform:uppercase}h1{margin:0;font-family:var(--serif);font-size:clamp(74px,8.4vw,120px);font-weight:400;line-height:.99;letter-spacing:-.055em}h1 span{color:var(--accent)}
+    .intro{padding:0 0 8px 40px;border-left:1px solid var(--line)}.intro-text{max-width:350px;margin:0 0 22px;font-family:var(--serif);font-size:clamp(30px,3vw,42px);line-height:1.17;letter-spacing:-.02em}.intro-description{max-width:340px;color:var(--muted);font-size:14px;line-height:1.8;margin:0 0 34px}.contact-label{font-size:9px;text-transform:uppercase;letter-spacing:.17em;color:var(--muted);margin:0 0 12px}.contact-link{display:inline-block;max-width:100%;overflow-wrap:anywhere;font-size:12px;border-bottom:1px solid var(--accent);padding-bottom:8px}.contact-link:hover{color:var(--accent)}
+    .section-heading{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}.section-heading h2{margin:0;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.2em}.section-heading p{margin:0;color:var(--muted);font-family:var(--serif);font-size:15px;font-style:italic}
+    .projects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-bottom:64px}.project{position:relative;display:flex;flex-direction:column;min-width:0;min-height:254px;padding:25px 22px;background:var(--surface);border:1px solid var(--line);transition:transform .2s,border-color .2s,background .2s}.project:hover{transform:translateY(-5px);border-color:var(--accent);background:#1e3039}.project.featured{background:#cfb47b;color:#16232a;border-color:#cfb47b}.project.featured:hover{background:#dbc38f}.project-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.13em}.featured .project-meta{color:#43504b}.number{font-family:var(--serif);font-size:14px}.project-name{margin:46px 0 12px;font-family:var(--serif);font-size:clamp(26px,2.6vw,38px);font-weight:400;letter-spacing:-.035em;line-height:1.1}.project-description{margin:0 0 28px;color:var(--muted);font-size:12px;line-height:1.6}.featured .project-description{color:#43504b}.project-footer{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:auto;padding-top:17px;border-top:1px solid var(--line);font-size:10px}.featured .project-footer{border-color:#a58e60}.url{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.arrow{font-size:20px;color:var(--accent)}.featured .arrow{color:#16232a}
+    .footer{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0 32px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}.footer a:hover{color:var(--accent)}.footer-center{font-family:var(--serif);font-size:14px}.footer-right{text-transform:uppercase;letter-spacing:.12em}
+    @media(min-width:1500px){.hero{padding-top:125px;padding-bottom:110px}}
+    @media(max-width:1050px){.hero{gap:35px;padding:75px 0}.intro{padding-left:25px}.projects{grid-template-columns:repeat(2,minmax(0,1fr))}.project-name{font-size:36px}}
+    @media(max-width:700px){.topbar{height:76px;font-size:9px}.edition{letter-spacing:.08em}.hero{grid-template-columns:1fr;gap:40px;padding:56px 0}.identity{gap:28px}h1{font-size:clamp(64px,14vw,95px)}.intro{padding:0;border:0}.intro-text{font-size:32px}.intro-description{max-width:420px}.section-heading p{font-size:12px}.footer{flex-wrap:wrap}.footer-center{display:none}.project{padding:22px 18px}.project-name{font-size:31px}}
+    @media(max-width:420px){.projects{grid-template-columns:1fr}.project{min-height:235px}.project-name{margin-top:32px}.section-heading p{display:none}.footer{align-items:flex-start;flex-direction:column;gap:16px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.project{transition:none}.project:hover{transform:none}}
   </style>
 </head>
 <body>
   <main class="page" aria-label="Links profissionais de Thayron Carlessi">
     <header class="topbar">
-      <div class="monogram"><span class="mark" aria-hidden="true"></span>TC / Seleção</div>
+      <div class="monogram"><span class="mark" aria-hidden="true">TC</span>Thayron Carlessi</div>
       <div class="edition">Brasil / 2026</div>
     </header>
     <section class="hero" aria-labelledby="page-title">
       <div class="identity">
         <p class="eyebrow">Negócios / Capital / Tecnologia</p>
-        <h1 id="page-title">Thayron<br>Carlessi</h1>
+        <h1 id="page-title">Thayron<br><span>Carlessi.</span></h1>
       </div>
       <div class="intro">
         <p class="intro-text">Ideias que viram estrutura.</p>
+        <p class="intro-description">Um ponto de encontro entre negócios, capital e tecnologia. Conheça minhas empresas e projetos.</p>
         <p class="contact-label">Contato direto</p>
         <a class="contact-link" href="mailto:thayron.carlessi@vantti.com.br">thayron.carlessi@vantti.com.br</a>
       </div>
     </section>
+    <div class="section-heading"><h2>Empresas &amp; projetos</h2><p>Conexões que dão forma a novas ideias.</p></div>
     <nav class="projects" aria-label="Empresas e projetos">
       <a class="project featured" href="https://vantti.com.br" target="_blank" rel="noreferrer" aria-label="Visitar Vantti">
         <div class="project-meta"><span class="number">01</span><span>Negócios</span></div>
         <h2 class="project-name">Vantti</h2>
+        <p class="project-description">Negócios e estrutura.</p>
         <div class="project-footer"><span class="url">vantti.com.br</span><span class="arrow" aria-hidden="true">&#8599;</span></div>
       </a>
       <a class="project" href="https://lendcapital.com.br" target="_blank" rel="noreferrer" aria-label="Visitar Lend Capital">
         <div class="project-meta"><span class="number">02</span><span>Capital</span></div>
         <h2 class="project-name">Lend Capital</h2>
+        <p class="project-description">Conexões com o capital.</p>
         <div class="project-footer"><span class="url">lendcapital.com.br</span><span class="arrow" aria-hidden="true">&#8599;</span></div>
       </a>
       <a class="project" href="https://bluequant.com.br" target="_blank" rel="noreferrer" aria-label="Visitar BlueQuant">
         <div class="project-meta"><span class="number">03</span><span>Tecnologia</span></div>
         <h2 class="project-name">BlueQuant</h2>
+        <p class="project-description">Tecnologia e novas possibilidades.</p>
         <div class="project-footer"><span class="url">bluequant.com.br</span><span class="arrow" aria-hidden="true">&#8599;</span></div>
       </a>
       <a class="project" href="https://forziere.com.br" target="_blank" rel="noreferrer" aria-label="Visitar Forziere">
         <div class="project-meta"><span class="number">04</span><span>Empresa</span></div>
         <h2 class="project-name">Forziere</h2>
+        <p class="project-description">Conheça a empresa.</p>
         <div class="project-footer"><span class="url">forziere.com.br</span><span class="arrow" aria-hidden="true">&#8599;</span></div>
       </a>
     </nav>
